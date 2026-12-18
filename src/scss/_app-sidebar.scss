@@ -493,6 +493,11 @@
 
     /* stylelint-disable-next-line scss/selector-no-union-class-name */
     &#{$infix} {
+      &::before {
+        display: none;
+        content: "#{breakpoint-max($next)}";
+      }
+
       @include media-breakpoint-up($next) {
         &.layout-fixed {
           .app-main-wrapper {
@@ -539,13 +544,6 @@
       }
 
       @include media-breakpoint-down($next) {
-        $max: breakpoint-max($next);
-
-        &::before {
-          display: none;
-          content: "#{$max}";
-        }
-
         .app-sidebar {
           position: fixed;
           top: 0;
